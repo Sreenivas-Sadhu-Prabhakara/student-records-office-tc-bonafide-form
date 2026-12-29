@@ -1,0 +1,18 @@
+# the built binary
+/student-records-office-tc-bonafide-form
+/student-records-office-tc-bonafide-form.exe
+
+# the records book: children's names, dates of birth and grades. Never commit it.
+*-data.json
+*-data.json.tmp-*
+issuance-register.csv
+
+# scratch, test runs and screenshots
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/

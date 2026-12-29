@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Student Records Office: TC, Bonafide &amp; Form 137/138 Generator · Open MSME</title>
+<meta name="description" content="A free, offline tool for a small school's records office: keep the student master and grades, and issue serial-numbered transfer certificates, bonafide and good-moral certificates, report cards and DepEd School Forms 9 and 10 from an append-only register that refuses duplicate originals.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Student Records Office <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Education · India and the Philippines</p>
+    <h1>Transfer certificates, report cards and School Forms 9 and 10, with serial control</h1>
+    <p class="lede">A handwritten transfer certificate has no serial anyone checks, so the duplicate, the lost original and the TC issued twice turn up on the day a parent needs one. This tool keeps the student master and each year's grades, issues numbered documents from them, and keeps an append-only register that refuses a second original and reprints exactly what was issued.</p>
+    <div class="who">
+      <span class="pill">Small private schools, junior colleges, TVET centres</span>
+      <span class="pill reg">SF9 (formerly Form 138) · SF10 (formerly Form 137) · state-board TC</span>
+      <span class="pill">One binary, runs on your own computer</span>
+    </div>
+  </section>
+
+  <div class="prose">
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>Student master and history</h3><p>Names, date of birth, parents, LRN or APAAR/PEN, admission details, and one record per school year with the grades the school gave. Look-alike names are shown before a second record is made.</p></div>
+      <div class="feat"><h3>Grades exactly as entered</h3><p>Four quarters, three terms, senior-high semesters or two terms, numbers or descriptive words. The school types every final and the general average; the tool computes none and prints a blank as a dash, never as zero.</p></div>
+      <div class="feat"><h3>One TC in force</h3><p>A second original transfer certificate is refused. A lost one gets a marked duplicate; a wrong one is replaced by a corrected document that names it. Cancelled numbers are never reused.</p></div>
+      <div class="feat"><h3>Clean reprints</h3><p>A reprint is drawn from the document as issued, not from today's records, and carries its print number. Correcting a student's details lists the documents still in force with the old details.</p></div>
+      <div class="feat"><h3>Tamper-evident register</h3><p>Every entry holds the SHA-256 of the one before it. Edit or remove an entry in the data file and the chain breaks at that entry, named on screen.</p></div>
+      <div class="feat"><h3>Verify a paper</h3><p>Scan the QR or type the serial and check code. "Not in this register", "does not match", "cancelled" and "replaced" are each said plainly; a match shows the record to compare line by line.</p></div>
+    </div>
+
+    <h2>Who it's for</h2>
+    <p>Records offices of small private schools, junior colleges and TVET centres in India and the Philippines, usually one person who also does admissions and fees.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p>Every name and number here is invented for this page. A school in Mysuru enters Asha Rao, born 15 August 2012, admitted 4 June 2018 to Class 1, and her 2025-2026 year: Class 8 section B, two terms, English 78 and 81 with a final of 80, Mathematics 65 in term 1 with no term 2 or final yet, 201 school days, 189 present. On 29 December 2026 the office issues her transfer certificate:</p>
+    <pre tabindex="0"><code>TC-2026-0001                              Date of issue 29 December 2026
+5.  Date of birth (in figures)            15 August 2012 (2012-08-15)
+6.  Date of birth (in words)              Fifteenth August Two Thousand Twelve
+7.  Date of admission and class           4 June 2018, Class 1
+8.  Class last studied                    Class 8, section B, school year 2025-2026
+11. Subjects studied                      English, Mathematics
+12. Attendance in the last school year    201 school days, 189 days present
+15. Date on which the student left        19 December 2026 (2026-12-19)
+    check code 3FEA-F9B6-C595             QR: SRO1 TC-2026-0001 3feaf9b6c595…</code></pre>
+    <p>Asked to issue a second TC for her, the tool answers: <em>TC-2026-0001 is already in force for this student and a transfer certificate is issued once. Reprint it, issue a duplicate if the original is lost, or issue a corrected one that replaces it.</em> A reprint after a printer jam prints the same certificate with "Print 2" in its foot. A receiving school that phones with "TC-2026-0001, 3FEA-F9B6-C595" gets "matches, in force"; with one character wrong, "does not match"; with a serial never issued, "not in this register".</p>
+    <p>Her progress report for 2025-2026 prints Mathematics as <code>65 — —</code> and the general average as <code>—</code>: the school has not entered them, and the tool will not work them out.</p>
+
+    <h2>The rules it follows, and what it does not claim</h2>
+    <ul>
+      <li>DepEd's report card is now <strong>School Form 9</strong> (formerly Form 138) and the permanent record <strong>School Form 10</strong> (formerly Form 137); from 2026-2027 the year has three terms, senior high a semester version and Grade 1 a descriptive card (DepEd Orders 009 and 015, s. 2026, as reported by education sites; the order texts were not read).</li>
+      <li>The LRN is a permanent 12-digit number (DepEd Order 22, s. 2012).</li>
+      <li>Republic Act 12327 (November 2026, read through press reports) forbids withholding report cards or transfer papers because voucher money is late. The tool has no "hold records" option at all.</li>
+      <li>CBSE's Appendix IX disclosure asks for copies of TCs issued on the school website; the tool tracks which ones the office has put up. It publishes nothing.</li>
+      <li><strong>None of the layouts is the prescribed form.</strong> Indian state-board TC formats were not checked and the DepEd templates were not read in full. Every document says so at its foot; check the layout against your board's or DepEd's current template before issuing from it.</li>
+    </ul>
+
+    <h2>How to run it</h2>
+    <ol class="steps">
+      <li>Install Go 1.25 or later and download the source.</li>
+      <li>Run <code>go build</code>, then <code>./student-records-office-tc-bonafide-form</code>. It prints the local address and the data file it uses.</li>
+      <li>Open the address, fill in the school under School &amp; data, add a student and a school year, and issue from the first tab. Back up the data file: it is your register.</li>
+    </ol>
+    <div class="note">Everything stays on your computer: one JSON file readable only by the account that runs the tool. There is no login, so keep it on the office computer and off the network.</div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

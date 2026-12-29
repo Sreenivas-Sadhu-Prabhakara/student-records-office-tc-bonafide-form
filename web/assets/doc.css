@@ -1,0 +1,66 @@
+/* The printed document. On screen it sits on a white sheet in both themes; on
+   paper it is black on white, A4, with the app chrome removed. */
+.docpage main { padding-top: 18px; padding-bottom: 40px; }
+.toolbar { margin: 0 auto 16px; max-width: 800px; }
+.layoutnote { font-size: .88rem; border: 1px solid var(--line); border-left: 3px solid var(--warn); background: var(--surface-2);
+  color: var(--ink-2); border-radius: 8px; padding: 10px 14px; margin: 0 0 10px; }
+.layoutnote.bad { border-left-color: var(--bad); color: var(--bad); }
+.toolbar .small { font-size: .85rem; color: var(--ink-3); }
+.notice.bad h1 { color: var(--bad); font-size: 1.3rem; }
+
+.sheet { background: #fff; color: #111; border: 1px solid #d4d4d4; border-radius: 6px; padding: 28px 30px;
+  max-width: 800px; margin: 0 auto; font-size: .92rem; line-height: 1.45; }
+.sheet .withdrawn { border: 3px solid #991b1b; color: #991b1b; font-weight: 800; text-align: center; letter-spacing: .08em;
+  padding: 8px; margin: 0 0 16px; text-transform: uppercase; }
+.letterhead { display: flex; gap: 18px; justify-content: space-between; border-bottom: 2px solid #111; padding-bottom: 12px; }
+.letterhead h1 { font-size: 1.35rem; margin: 0 0 4px; color: #111; }
+.letterhead .addr { margin: 0; font-size: .82rem; color: #333; white-space: pre-line; }
+.letterhead .num { text-align: right; flex: none; }
+.letterhead .label { margin: 0; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: #444; }
+.letterhead .value { margin: 0 0 6px; font-family: var(--mono); font-weight: 700; color: #111; }
+.letterhead .value.small { font-family: var(--sans); font-weight: 600; font-size: .85rem; }
+.doctitle { text-align: center; font-size: 1.2rem; margin: 18px 0 2px; color: #111; text-transform: uppercase; letter-spacing: .04em; }
+.formnote { text-align: center; margin: 0 0 12px; font-size: .82rem; color: #333; }
+.banner { border: 2px solid #111; padding: 8px 12px; font-weight: 700; margin: 10px 0 14px; color: #111; }
+.para { margin: 0 0 10px; text-align: justify; color: #111; }
+
+.sheet table { width: 100%; border-collapse: collapse; color: #111; }
+.fields th, .fields td { border-bottom: 1px solid #ddd; padding: 6px 4px; vertical-align: top; text-align: left; font-size: .88rem; }
+.fields th { width: 46%; font-weight: 600; color: #222; position: relative; padding-left: 2.2em; }
+.fields .n { position: absolute; left: 4px; color: #555; font-weight: 400; }
+.gradewrap { margin: 14px 0; overflow-x: auto; }
+.grades caption { text-align: left; font-weight: 700; padding: 4px 0; color: #111; }
+.grades th, .grades td { border: 1px solid #999; padding: 4px 6px; font-size: .84rem; text-align: center; }
+.grades thead th { background: #f1f1f1; }
+.grades tbody th { text-align: left; font-weight: 500; }
+.tfoot { margin: 4px 0 0; font-size: .82rem; color: #222; }
+
+.signs { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; margin: 46px 0 18px; }
+.sign { flex: 1 1 160px; max-width: 300px; display: flex; flex-direction: column; font-size: .82rem; color: #222; }
+.sign .line { border-top: 1px solid #111; margin-bottom: 4px; }
+.sign .role { font-weight: 600; }
+.docfoot { display: flex; gap: 14px; align-items: flex-start; border-top: 1px solid #bbb; padding-top: 10px; font-size: .78rem; color: #222; }
+.docfoot p { margin: 0 0 4px; }
+.docfoot .mono { font-family: var(--mono); }
+.docfoot .fine { color: #555; font-size: .72rem; }
+.qr { flex: none; width: 112px; height: 112px; }
+.qr svg { width: 112px; height: 112px; display: block; }
+
+@media (max-width: 620px) {
+  .brand .tag { display: none; }
+  .sheet { padding: 16px 14px; }
+  .letterhead { flex-direction: column; }
+  .letterhead .num { text-align: left; }
+  .fields th, .fields td { display: block; width: auto; border: 0; padding: 2px 0; }
+  .fields td { padding-bottom: 8px; border-bottom: 1px solid #ddd; }
+  .docfoot { flex-direction: column; }
+}
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body, .docpage { background: #fff !important; }
+  .noprint, .topbar { display: none !important; }
+  .docpage main { padding: 0; max-width: none; }
+  .sheet { border: 0; padding: 0; max-width: none; font-size: 10.5pt; }
+  .gradewrap { overflow: visible; }
+  .grades tr, .fields tr, .signs, .docfoot { break-inside: avoid; }
+}

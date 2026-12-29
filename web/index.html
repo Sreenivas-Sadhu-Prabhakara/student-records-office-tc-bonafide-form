@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Student Records Office: TC, Bonafide, SF9 &amp; SF10 · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Student Records Office <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">Education · India and the Philippines</p>
+    <h1>Transfer certificates, bonafide and good-moral certificates, report cards and School Forms 9 and 10</h1>
+    <p class="lede">Keep the student master and each year's grades, then issue serial-numbered documents from them. The issuance register is append-only: it refuses a second original, reprints exactly what was issued, and marks duplicates and corrections on the paper.</p>
+    <div class="who">
+      <span class="pill">Small private schools, junior colleges, TVET centres</span>
+      <span class="pill reg">SF9 (formerly Form 138) · SF10 (formerly Form 137) · state-board TC</span>
+      <span class="pill">Runs on this computer only</span>
+    </div>
+  </section>
+
+  <p class="layoutnote" id="layout-note"></p>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="issue" aria-pressed="true">Issue a document</button>
+    <button type="button" data-tab="register" aria-pressed="false">Issuance register</button>
+    <button type="button" data-tab="students" aria-pressed="false">Students &amp; grades</button>
+    <button type="button" data-tab="verify" aria-pressed="false">Verify a paper</button>
+    <button type="button" data-tab="school" aria-pressed="false">School &amp; data</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── issue ───────── -->
+  <section class="card panel" id="panel-issue">
+    <h2>Issue a document</h2>
+    <p class="empty" id="issue-blocked" hidden></p>
+    <form id="issue-form" autocomplete="off">
+      <div class="row2">
+        <div class="field">
+          <label for="i-kind">Document</label>
+          <select id="i-kind"></select>
+        </div>
+        <div class="field">
+          <label for="i-student">Student</label>
+          <select id="i-student"></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field" id="i-year-field">
+          <label for="i-year">School year <span class="hint">the year the document speaks about</span></label>
+          <select id="i-year"></select>
+        </div>
+        <div class="field">
+          <label for="i-supersedes">Corrects <span class="hint">only when this replaces a document in force</span></label>
+          <select id="i-supersedes"></select>
+        </div>
+      </div>
+      <div class="field" id="i-reason-field" hidden>
+        <label for="i-reason">Reason for the correction <span class="hint">printed on the new document</span></label>
+        <div class="inp"><input id="i-reason" placeholder="e.g. date of leaving entered wrongly"></div>
+      </div>
+
+      <div class="kindbox" id="i-tc" hidden>
+        <div class="row2">
+          <div class="field"><label for="i-applied">Date of application</label><div class="inp"><input type="date" id="i-applied"></div></div>
+          <div class="field"><label for="i-left">Date the student left</label><div class="inp"><input type="date" id="i-left"></div></div>
+        </div>
+        <div class="field"><label for="i-leaving-reason">Reason for leaving</label><div class="inp"><input id="i-leaving-reason" placeholder="e.g. parent transferred"></div></div>
+        <div class="row2">
+          <div class="field"><label for="i-promotion">Qualified for promotion? <span class="hint">as the school decided</span></label><div class="inp"><input id="i-promotion" placeholder="e.g. Yes, to Class 9"></div></div>
+          <div class="field"><label for="i-conduct">General conduct</label><div class="inp"><input id="i-conduct" placeholder="e.g. Good"></div></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="i-board">Last school or board examination, with result <span class="hint">optional</span></label><div class="inp"><input id="i-board" placeholder="e.g. Annual examination 2025-26, passed"></div></div>
+          <div class="field"><label for="i-remarks">Remarks <span class="hint">optional</span></label><div class="inp"><input id="i-remarks"></div></div>
+        </div>
+      </div>
+
+      <div class="kindbox" id="i-cert" hidden>
+        <div class="field"><label for="i-purpose">Purpose of the request <span class="hint">printed on the certificate</span></label><div class="inp"><input id="i-purpose" placeholder="e.g. scholarship application"></div></div>
+        <div class="field" id="i-confirmed-field"><label for="i-confirmed">Conduct record confirmed by <span class="hint">guidance office or adviser; kept in the register, not printed</span></label><div class="inp"><input id="i-confirmed"></div></div>
+      </div>
+
+      <div class="field"><label for="i-by">Issued by <span class="hint">your name, kept in the register</span></label><div class="inp"><input id="i-by" autocomplete="name"></div></div>
+      <p class="hint" id="i-ph-note" hidden>Republic Act 12327 (Basic Education Voucher Assistance Act, November 2026, read through press reports) forbids withholding report cards, diplomas or transfer papers because government voucher money is late, alongside RA 8545. This tool has no "hold records" option of any kind.</p>
+      <div class="btnrow">
+        <button class="btn ghost" type="button" id="i-preview">Preview</button>
+        <button class="btn primary" type="submit" id="i-issue">Issue and record</button>
+      </div>
+    </form>
+    <div id="i-confirm" class="confirmbox" hidden></div>
+    <div id="i-result"></div>
+  </section>
+
+  <!-- ───────── register ───────── -->
+  <section class="card panel" id="panel-register" hidden>
+    <h2>Issuance register</h2>
+    <p class="chain" id="chain-line"></p>
+    <div class="counts" id="reg-counts"></div>
+    <div class="field searchline">
+      <label for="reg-filter">Find <span class="hint">serial or student name</span></label>
+      <div class="inp"><input id="reg-filter" type="search"></div>
+    </div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown stack" id="reg-table">
+        <thead><tr><th>Serial</th><th>Document</th><th>Student</th><th>Year</th><th>Issued</th><th>State</th><th>Prints</th><th>Actions</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="reg-empty" hidden>Nothing has been issued yet.</p>
+    <div id="reg-action" class="actionbox" hidden>
+      <h3 class="sub" id="ra-title"></h3>
+      <p class="hint" id="ra-hint"></p>
+      <div class="row2">
+        <div class="field" id="ra-reason-field"><label for="ra-reason">Reason</label><div class="inp"><input id="ra-reason"></div></div>
+        <div class="field" id="ra-date-field" hidden><label for="ra-date">Date it went on the website</label><div class="inp"><input type="date" id="ra-date"></div></div>
+        <div class="field"><label for="ra-by">By</label><div class="inp"><input id="ra-by"></div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="button" id="ra-go">Record it</button>
+        <button class="btn ghost" type="button" id="ra-close">Close</button>
+      </div>
+    </div>
+    <div id="cbse-box" hidden>
+      <h3 class="sub">Transfer certificates not yet marked as on the school website</h3>
+      <p class="hint">CBSE's mandatory public disclosure (Affiliation Bye-Laws, Appendix IX, restated by Circular 1/2026) asks for copies of transfer certificates issued on the school website. This tool publishes nothing and cannot see your website: open the certificate, save it as PDF, put it up yourself, then record the date here. Think about what a public copy reveals about a child before you post it.</p>
+      <ul id="cbse-list" class="plainlist"></ul>
+    </div>
+    <div class="btnrow"><a class="btn ghost" href="api/register.csv">Download the register (CSV)</a></div>
+  </section>
+
+  <!-- ───────── students ───────── -->
+  <section class="card panel" id="panel-students" hidden>
+    <h2>Students and academic history</h2>
+    <div class="row2">
+      <div class="field">
+        <label for="s-pick">Student</label>
+        <select id="s-pick"></select>
+      </div>
+      <div class="field">
+        <label for="s-find">Find <span class="hint">name, admission number or LRN</span></label>
+        <div class="inp"><input id="s-find" type="search"></div>
+      </div>
+    </div>
+    <ul id="s-matches" class="plainlist"></ul>
+
+    <form id="student-form" autocomplete="off">
+      <h3 class="sub" id="s-form-title">New student</h3>
+      <div class="row3">
+        <div class="field"><label for="s-first">First name</label><div class="inp"><input id="s-first" required></div></div>
+        <div class="field"><label for="s-middle">Middle name</label><div class="inp"><input id="s-middle"></div></div>
+        <div class="field"><label for="s-last">Last name</label><div class="inp"><input id="s-last"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-dob">Date of birth</label><div class="inp"><input type="date" id="s-dob" required></div></div>
+        <div class="field"><label for="s-sex">Sex</label><select id="s-sex"><option value="">Not recorded</option><option value="F">Female</option><option value="M">Male</option></select></div>
+        <div class="field"><label for="s-pob">Place of birth</label><div class="inp"><input id="s-pob"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-father">Father</label><div class="inp"><input id="s-father"></div></div>
+        <div class="field"><label for="s-mother">Mother</label><div class="inp"><input id="s-mother"></div></div>
+        <div class="field"><label for="s-guardian">Guardian</label><div class="inp"><input id="s-guardian"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-adm">Admission number</label><div class="inp"><input id="s-adm"></div></div>
+        <div class="field"><label for="s-admon">Date of admission</label><div class="inp"><input type="date" id="s-admon"></div></div>
+        <div class="field"><label for="s-admclass">Class at admission</label><div class="inp"><input id="s-admclass" placeholder="e.g. Class 1 / Grade 7"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="s-nat">Nationality</label><div class="inp"><input id="s-nat"></div></div>
+        <div class="field ph-only"><label for="s-lrn">LRN <span class="hint">12 digits</span></label><div class="inp"><input id="s-lrn" inputmode="numeric"></div></div>
+        <div class="field in-only"><label for="s-apaar">APAAR ID <span class="hint">as issued; not checked</span></label><div class="inp"><input id="s-apaar"></div></div>
+        <div class="field in-only"><label for="s-pen">PEN (UDISE+) <span class="hint">as issued; not checked</span></label><div class="inp"><input id="s-pen"></div></div>
+      </div>
+      <div class="btnrow">
+        <button class="btn primary" type="submit" id="s-save">Add student</button>
+        <button class="btn ghost" type="button" id="s-new">Start a new student</button>
+        <button class="btn ghost" type="button" id="s-remove" hidden>Remove (only if nothing was issued)</button>
+      </div>
+      <div id="s-confirm" class="confirmbox" hidden></div>
+    </form>
+
+    <div id="years-box" hidden>
+      <h3 class="sub">School years</h3>
+      <ul id="years-list" class="plainlist"></ul>
+      <form id="year-form" autocomplete="off">
+        <h3 class="sub" id="y-title">Add a school year</h3>
+        <div class="row3">
+          <div class="field"><label for="y-sy">School year</label><div class="inp"><input id="y-sy" placeholder="2026-2027"></div></div>
+          <div class="field"><label for="y-level">Grade or class</label><div class="inp"><input id="y-level" placeholder="e.g. Grade 7 / Class 8"></div></div>
+          <div class="field"><label for="y-section">Section</label><div class="inp"><input id="y-section"></div></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label for="y-scheme">Grading periods</label><select id="y-scheme"></select></div>
+          <div class="field checkfield"><label for="y-desc"><input type="checkbox" id="y-desc"> Descriptive entries (words, not numbers)</label></div>
+          <div class="field"><label for="y-adviser">Adviser or class teacher</label><div class="inp"><input id="y-adviser"></div></div>
+        </div>
+        <p class="hint" id="y-suggest"></p>
+        <div class="row2">
+          <div class="field"><label for="y-other">Another school <span class="hint">blank = this school; for earlier years on SF10</span></label><div class="inp"><input id="y-other"></div></div>
+          <div class="field"><label for="y-otherid">That school's ID</label><div class="inp"><input id="y-otherid"></div></div>
+        </div>
+        <h3 class="sub">Subjects and grades <span class="hint">type the grades the school gave, period and final; nothing is computed</span></h3>
+        <div id="y-subjects"></div>
+        <div class="btnrow"><button class="btn ghost" type="button" id="y-addsub">Add a subject</button></div>
+        <div class="row3">
+          <div class="field"><label for="y-ga">General average <span class="hint">as the school computed it</span></label><div class="inp"><input id="y-ga" inputmode="decimal"></div></div>
+          <div class="field"><label for="y-days">School days</label><div class="inp"><input id="y-days" inputmode="numeric"></div></div>
+          <div class="field"><label for="y-present">Days present</label><div class="inp"><input id="y-present" inputmode="numeric"></div></div>
+        </div>
+        <div class="field"><label for="y-remarks">Remarks <span class="hint">e.g. Promoted to Grade 8</span></label><div class="inp"><input id="y-remarks"></div></div>
+        <div class="btnrow">
+          <button class="btn primary" type="submit">Save this year</button>
+          <button class="btn ghost" type="button" id="y-clear">Clear the form</button>
+          <button class="btn ghost" type="button" id="y-remove" hidden>Remove this year</button>
+        </div>
+        <div id="y-confirm" class="confirmbox" hidden></div>
+      </form>
+      <h3 class="sub">Corrections made to this student</h3>
+      <ul id="changes-list" class="plainlist small"></ul>
+    </div>
+  </section>
+
+  <!-- ───────── verify ───────── -->
+  <section class="card panel" id="panel-verify" hidden>
+    <h2>Verify a paper someone presents</h2>
+    <p class="hint">Scan the QR on the paper with a phone or a barcode scanner and paste the text here, or type the serial and the check code printed beside it, for example <code>TC-2026-0007 3FA2-91C0-77DE</code>.</p>
+    <form id="verify-form" autocomplete="off">
+      <div class="field"><label for="v-code">Serial and check code, or the scanned QR text</label><div class="inp"><input id="v-code"></div></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Check against the register</button></div>
+    </form>
+    <div id="v-result"></div>
+  </section>
+
+  <!-- ───────── school ───────── -->
+  <section class="card panel" id="panel-school" hidden>
+    <h2>School and data</h2>
+    <form id="school-form" autocomplete="off">
+      <div class="row2">
+        <div class="field"><label for="sc-country">Country <span class="hint">decides which documents exist; fixed once anything is issued</span></label>
+          <select id="sc-country"><option value="">Choose…</option><option value="IN">India</option><option value="PH">Philippines</option></select></div>
+        <div class="field"><label for="sc-name">School name</label><div class="inp"><input id="sc-name"></div></div>
+      </div>
+      <div class="field"><label for="sc-address">Address</label><textarea id="sc-address" rows="2"></textarea></div>
+      <div class="row3">
+        <div class="field"><label for="sc-authority">Board or DepEd office line</label><div class="inp"><input id="sc-authority" placeholder="e.g. Affiliated to … / DepEd Region …"></div></div>
+        <div class="field"><label for="sc-idlabel">School ID label</label><div class="inp"><input id="sc-idlabel" placeholder="e.g. UDISE code / School ID"></div></div>
+        <div class="field"><label for="sc-id">School ID</label><div class="inp"><input id="sc-id"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="sc-head">Head of school</label><div class="inp"><input id="sc-head"></div></div>
+        <div class="field"><label for="sc-headtitle">Their title</label><div class="inp"><input id="sc-headtitle" placeholder="e.g. Principal / School Head"></div></div>
+        <div class="field"><label for="sc-registrar">Registrar or records in-charge</label><div class="inp"><input id="sc-registrar"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="sc-phone">Office phone</label><div class="inp"><input id="sc-phone"></div></div>
+        <div class="field"><label for="sc-email">Office email</label><div class="inp"><input id="sc-email"></div></div>
+        <div class="field checkfield in-only"><label for="sc-cbse"><input type="checkbox" id="sc-cbse"> CBSE-affiliated</label></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save school details</button></div>
+    </form>
+    <h3 class="sub">Where the data is</h3>
+    <p class="hint">Everything is in one file on this computer: <code id="data-file"></code>. It holds children's names, dates of birth, parents' names, identity numbers and grades. Only the account that runs the tool can read it; back it up like the admission register it is. The tool has no login and answers only on this computer's loopback address; do not expose it on a network.</p>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> · MIT licence · nothing leaves this computer</span>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

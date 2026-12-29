@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>{{if .Error}}Not in the register{{else}}{{.Doc.Serial}} · {{.Doc.Title}}{{end}}</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script src="/assets/theme-init.js"></script>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/accent.css">
+<link rel="stylesheet" href="/assets/doc.css">
+</head>
+<body class="docpage">
+<header class="topbar noprint">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Student Records Office <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="/">Office</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+<main class="wrap">
+{{if .Error}}
+  <section class="card notice bad">
+    <h1>This print is not in the register</h1>
+    <p>{{.Error}}</p>
+  </section>
+{{else}}
+  <section class="noprint toolbar">
+    <p class="layoutnote"><strong>Check before you hand this over.</strong> {{.Doc.Footnote}}</p>
+    {{if .Withdrawn}}<p class="layoutnote bad">This document is {{.Status.State}}. It prints with a WITHDRAWN mark and must not be handed over as valid.</p>{{end}}
+    <p class="small">Print {{.Print}} of {{.Status.Prints}} recorded for {{.Doc.Serial}}. Printing again needs a reprint entry in the register first.</p>
+    <button class="btn primary" type="button" id="print-now">Print this document</button>
+  </section>
+
+  <article class="sheet">
+    {{if .Withdrawn}}<p class="withdrawn">WITHDRAWN · {{.Status.State}} · not valid</p>{{end}}
+    <header class="letterhead">
+      <div class="who">
+        <h1>{{.Doc.School.Name}}</h1>
+        {{if .Doc.School.Address}}<p class="addr">{{.Doc.School.Address}}</p>{{end}}
+        {{if .Doc.School.Authority}}<p class="addr">{{.Doc.School.Authority}}</p>{{end}}
+        {{if .Doc.School.ID}}<p class="addr">{{if .Doc.School.IDLabel}}{{.Doc.School.IDLabel}}{{else}}School ID{{end}}: {{.Doc.School.ID}}</p>{{end}}
+        {{if .Doc.School.Contact}}<p class="addr">{{.Doc.School.Contact}}</p>{{end}}
+      </div>
+      <div class="num">
+        <p class="label">Serial number</p>
+        <p class="value">{{.Doc.Serial}}</p>
+        <p class="label">Date of issue</p>
+        <p class="value small">{{longdate .Doc.IssuedOn}}</p>
+      </div>
+    </header>
+    <h2 class="doctitle">{{.Doc.Title}}</h2>
+    {{if .Doc.FormNote}}<p class="formnote">{{.Doc.FormNote}}</p>{{end}}
+    {{if .Doc.Banner}}<p class="banner">{{.Doc.Banner}}</p>{{end}}
+
+    {{range .Doc.Paragraphs}}<p class="para">{{.}}</p>{{end}}
+
+    {{if .Doc.Fields}}
+    <table class="fields">
+      <tbody>
+      {{range $i, $f := .Doc.Fields}}<tr><th scope="row"><span class="n">{{inc $i}}.</span> {{$f.Label}}</th><td>{{$f.Value}}</td></tr>
+      {{end}}
+      </tbody>
+    </table>
+    {{end}}
+
+    {{range .Doc.Tables}}
+    <div class="gradewrap" tabindex="0">
+      <table class="grades">
+        {{if .Caption}}<caption>{{.Caption}}</caption>{{end}}
+        <thead><tr>{{range $j, $h := .Head}}<th scope="col">{{$h}}</th>{{end}}</tr></thead>
+        <tbody>
+        {{range .Rows}}<tr>{{range $j, $c := .}}{{if eq $j 0}}<th scope="row">{{$c}}</th>{{else}}<td>{{$c}}</td>{{end}}{{end}}</tr>
+        {{end}}
+        </tbody>
+      </table>
+      {{range .Foot}}<p class="tfoot">{{.}}</p>{{end}}
+    </div>
+    {{end}}
+
+    <div class="signs">
+      {{range .Doc.Signatories}}<div class="sign"><span class="line"></span><span class="role">{{.Role}}</span>{{if .Name}}<span class="name">{{.Name}}</span>{{end}}</div>{{end}}
+    </div>
+
+    <footer class="docfoot">
+      <div class="qr" role="img" aria-label="QR code with the serial and check code">{{.QR}}</div>
+      <div>
+        <p><strong>{{.Doc.Serial}}</strong> · check code <strong class="mono">{{.CheckCode}}</strong></p>
+        <p>To verify this document, contact the school office and quote the serial and check code. The office checks them against its issuance register.</p>
+        {{if gt .Print 1}}<p>Print {{.Print}}: a reprint recorded in the issuance register. The content is the document as issued on {{longdate .Doc.IssuedOn}}.</p>{{end}}
+        <p class="fine">{{.Doc.Footnote}}</p>
+      </div>
+    </footer>
+  </article>
+{{end}}
+</main>
+<script src="/assets/ui.js"></script>
+<script src="/assets/doc.js"></script>
+</body>
+</html>
