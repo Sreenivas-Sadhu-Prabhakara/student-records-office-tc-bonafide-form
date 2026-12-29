@@ -532,3 +532,51 @@ func TestPrepareRefusesMissingFacts(t *testing.T) {
 		t.Fatal("Prepare recorded something")
 	}
 }
+
+// Review, MSME-713: a school year added after a whole-history document was
+// issued is missing from it. Saving it names the document first: an SF10 for
+// any year that had begun by the issue date, a TC (which prints the latest
+// year at this school) only for a later year at this school.
+func TestYearAddedAfterWholeHistoryDocumentIsNamed(t *testing.T) {
+	b, s := indianBook(t)
+	tc, err := b.Issue(tcRequest(s.ID), at(1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// An earlier year at another school does not change what the TC states.
+	if _, err := b.PutYear(s.ID, YearRecord{SchoolYear: "2024-2025", Level: "Class 7", Scheme: TwoTerms, OtherSchool: "Old School"}, false, at(2)); err != nil {
+		t.Fatalf("an earlier year elsewhere was refused: %v", err)
+	}
+	// The current year, typed in after the TC, makes its "class last studied" out of date.
+	current := YearRecord{SchoolYear: "2026-2027", Level: "Class 9", Scheme: TwoTerms}
+	var ce *ConfirmError
+	if _, err := b.PutYear(s.ID, current, false, at(3)); !errors.As(err, &ce) || len(ce.Items) != 1 || !strings.HasPrefix(ce.Items[0], tc.Serial) {
+		t.Fatalf("a later year saved without naming %s: %v", tc.Serial, err)
+	}
+	if len(b.Students[b.Find(s.ID)].Years) != 2 {
+		t.Fatal("a refused save changed the record")
+	}
+	if _, err := b.PutYear(s.ID, current, true, at(4)); err != nil {
+		t.Fatalf("confirmed save: %v", err)
+	}
+
+	p := New()
+	if err := p.SetSchool(School{Country: PH, Name: "Example Learning Center"}); err != nil {
+		t.Fatal(err)
+	}
+	j, _ := p.AddStudent(Student{FirstName: "Juan", LastName: "Dela Cruz", DOB: "2011-03-01"}, false)
+	if _, err := p.PutYear(j.ID, YearRecord{SchoolYear: "2025-2026", Level: "Grade 9", Scheme: Quarters, Subjects: []Subject{{Name: "Filipino", Final: "90"}}}, false, at(0)); err != nil {
+		t.Fatal(err)
+	}
+	sf10, err := p.Issue(IssueRequest{Kind: KindSF10, StudentID: j.ID, By: "J. Santos"}, at(1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	prev := YearRecord{SchoolYear: "2024-2025", Level: "Grade 8", Scheme: Quarters, OtherSchool: "Old School"}
+	if _, err := p.PutYear(j.ID, prev, false, at(2)); !errors.As(err, &ce) || !strings.HasPrefix(ce.Items[0], sf10.Serial) {
+		t.Fatalf("a year added after %s saved without naming it: %v", sf10.Serial, err)
+	}
+	if _, err := p.PutYear(j.ID, YearRecord{SchoolYear: "2027-2028", Level: "Grade 11", Scheme: Semesters}, false, at(3)); err != nil {
+		t.Fatalf("a year that began after the issue was refused: %v", err)
+	}
+}

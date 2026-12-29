@@ -52,6 +52,7 @@
   .letterhead { flex-direction: column; }
   .letterhead .num { text-align: left; }
   .fields th, .fields td { display: block; width: auto; border: 0; padding: 2px 0; }
+  .fields th { padding-left: 2.2em; } /* room for the row number */
   .fields td { padding-bottom: 8px; border-bottom: 1px solid #ddd; }
   .docfoot { flex-direction: column; }
 }

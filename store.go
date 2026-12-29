@@ -46,9 +46,13 @@ func OpenStore(path string) (*Store, error) {
 		// An empty file is a cut-off one, not a new book. Opening it as new would hide the loss.
 		return nil, fmt.Errorf("the data file %s is empty: put your backup copy in its place, or delete the file to start a new book", absolute)
 	}
-	loaded := records.New()
+	loaded := &records.Book{}
 	if err := json.Unmarshal(raw, loaded); err != nil {
 		return nil, fmt.Errorf("the data file %s is not valid JSON: %w", absolute, err)
+	}
+	if loaded.NextStudent < 1 {
+		// Every file this tool writes carries nextStudent; "null" or "{}" is damage, not a new book.
+		return nil, fmt.Errorf("the data file %s holds no records book: put your backup copy in its place, or delete the file to start a new book", absolute)
 	}
 	loaded.Normalise()
 	s.book = loaded

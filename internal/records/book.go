@@ -253,6 +253,25 @@ func (b *Book) PutYear(studentID string, y YearRecord, confirm bool, now time.Ti
 			return Student{}, &ConfirmError{"these documents in force were printed from the old " + y.SchoolYear + " record and will not change; issue a corrected one for each that the change affects", stale}
 		}
 	}
+	if at < 0 && !confirm {
+		// A year added late is missing from every whole-history document (SF10, TC, a certificate citing the TC)
+		// issued while that year had already begun.
+		_, start, _ := ParseSchoolYear(y.SchoolYear)
+		latest, _ := st.Latest()
+		// SF10 prints every year; a TC and the certificates citing it print only the latest year at this school.
+		newLatest := y.OtherSchool == "" && y.SchoolYear > latest.SchoolYear
+		var missing []string
+		for _, s := range b.Statuses() {
+			issued, _ := strconv.Atoi(strings.SplitN(s.IssuedOn, "-", 2)[0])
+			if s.StudentID == studentID && s.Active() && s.Scope == "" && start <= issued && (s.Kind == KindSF10 || newLatest) {
+				info, _ := KindOf(s.Kind)
+				missing = append(missing, s.Serial+" "+info.Title+" issued "+s.IssuedOn)
+			}
+		}
+		if len(missing) > 0 {
+			return Student{}, &ConfirmError{"these documents in force were printed without the " + y.SchoolYear + " record and will not show it; issue a corrected one for each that the change affects", missing}
+		}
+	}
 	what := "added"
 	if at >= 0 {
 		st.Years[at] = y

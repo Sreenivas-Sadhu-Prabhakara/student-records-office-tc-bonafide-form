@@ -45,3 +45,25 @@ func TestFailedWriteChangesNothing(t *testing.T) {
 		t.Fatalf("a failed save left %q in memory (err %v)", name(), err)
 	}
 }
+
+// Review, MSME-713: a file that parses but holds no book is damage, and a
+// file the tool wrote itself still opens.
+func TestFileWithNoBookIsRefused(t *testing.T) {
+	for _, body := range []string{"null", "{}"} {
+		path := filepath.Join(t.TempDir(), "register.json")
+		if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := OpenStore(path); err == nil {
+			t.Errorf("%s opened as a new book", body)
+		}
+	}
+	path := filepath.Join(t.TempDir(), "register.json")
+	s, _ := OpenStore(path)
+	if err := s.Write(func(b *records.Book) error { return b.SetSchool(records.School{Country: "PH", Name: "Example"}) }); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := OpenStore(path); err != nil {
+		t.Fatalf("the tool's own file was refused: %v", err)
+	}
+}
